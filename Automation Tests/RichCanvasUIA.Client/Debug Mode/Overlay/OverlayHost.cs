@@ -42,11 +42,25 @@ namespace RichCanvasUIA.Client.Debug_Mode.Overlay
         private const string OverlayPart = "PART_Overlay";
         private const string LayoutRootPart = "PART_LayoutRoot";
 
-        public static DependencyProperty OverlayProperty = DependencyProperty.Register(nameof(Overlay), typeof(OverlayContent), typeof(OverlayHost), new FrameworkPropertyMetadata(default(OverlayContent)));
+        public static readonly DependencyProperty TargetElementProperty =
+            DependencyProperty.RegisterAttached(
+                "TargetElement",
+                typeof(FrameworkElement),
+                typeof(OverlayHost),
+                new FrameworkPropertyMetadata(null));
 
-        public OverlayContent Overlay
+        public static FrameworkElement GetTargetElement(DependencyObject obj)
+            => (FrameworkElement)obj.GetValue(TargetElementProperty);
+
+        public static void SetTargetElement(DependencyObject obj, FrameworkElement value)
+            => obj.SetValue(TargetElementProperty, value);
+
+        public static readonly DependencyProperty OverlayProperty =
+            DependencyProperty.Register(nameof(Overlay), typeof(object), typeof(OverlayHost), new FrameworkPropertyMetadata(null));
+
+        public object Overlay
         {
-            get => (OverlayContent)GetValue(OverlayProperty);
+            get => GetValue(OverlayProperty);
             set => SetValue(OverlayProperty, value);
         }
 
@@ -60,29 +74,19 @@ namespace RichCanvasUIA.Client.Debug_Mode.Overlay
             base.OnApplyTemplate();
             var contentPresenter = GetTemplateChild("PART_Content") as ContentPresenter;
 
-            if (contentPresenter != null && Overlay != null)
+            if (Overlay is FrameworkElement overlay && contentPresenter?.Content is FrameworkElement content)
             {
-                Overlay.TargetElement = contentPresenter.Content as FrameworkElement;
+                SetTargetElement(overlay, content);
             }
         }
-    }
 
-    public class OverlayContent : ContentControl
-    {
-        private static readonly DependencyPropertyKey TargetElementPropertyKey =
-          DependencyProperty.RegisterReadOnly(
-              nameof(TargetElement),
-              typeof(FrameworkElement),
-              typeof(OverlayContent),
-              new PropertyMetadata(null));
-
-        public static readonly DependencyProperty TargetElementProperty =
-            TargetElementPropertyKey.DependencyProperty;
-
-        public FrameworkElement TargetElement
+        protected override void OnContentChanged(object oldContent, object newContent)
         {
-            get => (FrameworkElement)GetValue(TargetElementProperty);
-            internal set => SetValue(TargetElementPropertyKey, value);
+            base.OnContentChanged(oldContent, newContent);
+            if (Overlay is FrameworkElement overlay && newContent is FrameworkElement content)
+            {
+                SetTargetElement(overlay, content);
+            }
         }
     }
 }
