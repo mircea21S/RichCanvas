@@ -499,7 +499,7 @@ namespace RichCanvas
 
         private void ApplyTransform(Transform apply)
         {
-            RenderTransform = apply.Clone();
+            SetCurrentValue(RenderTransformProperty, apply.Clone());
             if (IsValid())
             {
                 // Invalidate arrange to calculate correct BoundingBox
