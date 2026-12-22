@@ -72,6 +72,9 @@
                         <Setter Property="IsDraggable"
                                 Value="{Binding IsDraggable, Mode=TwoWay}" />
 
+                        <Setter Property="IsSelectable"
+                                Value="{Binding IsSelectable, Mode=TwoWay}" />
+
                         <Style.Triggers>
                             <Trigger Property="IsSelected"
                                      Value="True">

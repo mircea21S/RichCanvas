@@ -13,20 +13,38 @@
              d:DataContext="{d:DesignInstance editor:RichCanvasEditorHost}">
     <UserControl.Resources>
         <converters:NullToVisibilityConverter x:Key="NullToVisibilityConverter" />
+        <Style x:Key="NumberBoxStyle"
+               TargetType="TextBox">
+            <Setter Property="Margin"
+                    Value="0,2" />
+            <Setter Property="Padding"
+                    Value="2,1" />
+            <EventSetter Event="PreviewTextInput"
+                         Handler="NumberBox_PreviewTextInput" />
+            <EventSetter Event="KeyDown"
+                         Handler="NumberBox_KeyDown" />
+            <EventSetter Event="GotFocus"
+                         Handler="NumberBox_GotFocus" />
+            <EventSetter Event="LostFocus"
+                         Handler="NumberBox_LostFocus" />
+            <EventSetter Event="DataObject.Pasting"
+                         Handler="NumberBox_Pasting" />
+        </Style>
     </UserControl.Resources>
     <Grid Visibility="{Binding RichCanvasEditor.SelectedItem, Converter={StaticResource NullToVisibilityConverter}}"
           Background="White">
         <Grid.RowDefinitions>
-            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
         <Border BorderBrush="Black"
                 BorderThickness="1"
+                ClipToBounds="True"
                 VerticalAlignment="Top"
                 HorizontalAlignment="Center">
-            <Rectangle Width="{Binding RichCanvasEditorControl.SelectedContainer.Width, 
+            <Rectangle Width="{Binding RichCanvasEditorControl.SelectedContainer.Width,
                 RelativeSource={RelativeSource AncestorType=local:RichCanvasEditorItemPreview}}"
-                       Height="{Binding RichCanvasEditorControl.SelectedContainer.Height, 
+                       Height="{Binding RichCanvasEditorControl.SelectedContainer.Height,
                 RelativeSource={RelativeSource AncestorType=local:RichCanvasEditorItemPreview}}"
                        MinWidth="50"
                        MinHeight="50"
@@ -41,6 +59,123 @@
                 </Rectangle.Fill>
             </Rectangle>
         </Border>
+
+        <!--Item properties-->
+        <Grid Grid.Row="1"
+              Margin="6,4">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <TextBlock Grid.ColumnSpan="2"
+                       Text="Properties"
+                       FontWeight="Bold"
+                       Margin="0,0,0,4" />
+
+            <TextBlock Grid.Row="1"
+                       Text="Width"
+                       VerticalAlignment="Center"
+                       Margin="0,2,8,2" />
+            <TextBox Grid.Row="1"
+                     Grid.Column="1"
+                     Style="{StaticResource NumberBoxStyle}"
+                     Text="{Binding RichCanvasEditor.SelectedItem.Width, Mode=TwoWay, UpdateSourceTrigger=Explicit}" />
+
+            <TextBlock Grid.Row="2"
+                       Text="Height"
+                       VerticalAlignment="Center"
+                       Margin="0,2,8,2" />
+            <TextBox Grid.Row="2"
+                     Grid.Column="1"
+                     Style="{StaticResource NumberBoxStyle}"
+                     Text="{Binding RichCanvasEditor.SelectedItem.Height, Mode=TwoWay, UpdateSourceTrigger=Explicit}" />
+
+            <TextBlock Grid.Row="3"
+                       Text="Top"
+                       VerticalAlignment="Center"
+                       Margin="0,2,8,2" />
+            <TextBox Grid.Row="3"
+                     Grid.Column="1"
+                     Style="{StaticResource NumberBoxStyle}"
+                     Text="{Binding RichCanvasEditor.SelectedItem.Top, Mode=TwoWay, UpdateSourceTrigger=Explicit}" />
+
+            <TextBlock Grid.Row="4"
+                       Text="Left"
+                       VerticalAlignment="Center"
+                       Margin="0,2,8,2" />
+            <TextBox Grid.Row="4"
+                     Grid.Column="1"
+                     Style="{StaticResource NumberBoxStyle}"
+                     Text="{Binding RichCanvasEditor.SelectedItem.Left, Mode=TwoWay, UpdateSourceTrigger=Explicit}" />
+
+            <TextBlock Grid.Row="5"
+                       Text="IsDraggable"
+                       VerticalAlignment="Center"
+                       Margin="0,2,8,2" />
+            <CheckBox Grid.Row="5"
+                      Grid.Column="1"
+                      VerticalAlignment="Center"
+                      HorizontalAlignment="Left"
+                      Margin="0,2"
+                      IsChecked="{Binding RichCanvasEditor.SelectedItem.IsDraggable, Mode=TwoWay}" />
+
+            <TextBlock Grid.Row="6"
+                       Text="AllowScaleChangeToUpdatePosition"
+                       VerticalAlignment="Center"
+                       Margin="0,2,8,2" />
+            <CheckBox Grid.Row="6"
+                      Grid.Column="1"
+                      VerticalAlignment="Center"
+                      HorizontalAlignment="Left"
+                      Margin="0,2"
+                      IsChecked="{Binding RichCanvasEditor.SelectedItem.AllowScaleChangeToUpdatePosition, Mode=TwoWay}" />
+
+            <TextBlock Grid.Row="7"
+                       Text="IsSelectable"
+                       VerticalAlignment="Center"
+                       Margin="0,2,8,2" />
+            <CheckBox Grid.Row="7"
+                      Grid.Column="1"
+                      VerticalAlignment="Center"
+                      HorizontalAlignment="Left"
+                      Margin="0,2"
+                      IsChecked="{Binding RichCanvasEditor.SelectedItem.IsSelectable, Mode=TwoWay}" />
+
+            <TextBlock Grid.Row="8"
+                       Text="ScaleX"
+                       VerticalAlignment="Center"
+                       Margin="0,2,8,2" />
+            <TextBox Grid.Row="8"
+                     Grid.Column="1"
+                     Style="{StaticResource NumberBoxStyle}"
+                     Text="{Binding RichCanvasEditorControl.SelectedContainer.ScaleTransform.ScaleX,
+                         RelativeSource={RelativeSource AncestorType=local:RichCanvasEditorItemPreview},
+                         Mode=TwoWay, UpdateSourceTrigger=Explicit}" />
+
+            <TextBlock Grid.Row="9"
+                       Text="ScaleY"
+                       VerticalAlignment="Center"
+                       Margin="0,2,8,2" />
+            <TextBox Grid.Row="9"
+                     Grid.Column="1"
+                     Style="{StaticResource NumberBoxStyle}"
+                     Text="{Binding RichCanvasEditorControl.SelectedContainer.ScaleTransform.ScaleY,
+                         RelativeSource={RelativeSource AncestorType=local:RichCanvasEditorItemPreview},
+                         Mode=TwoWay, UpdateSourceTrigger=Explicit}" />
+        </Grid>
     </Grid>
 </UserControl>
  

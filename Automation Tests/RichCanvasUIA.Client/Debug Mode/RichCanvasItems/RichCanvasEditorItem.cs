@@ -57,5 +57,13 @@
             get => _isDraggable;
             set => SetProperty(ref _isDraggable, value);
         }
+
+        private bool _isSelectable = true;
+
+        public bool IsSelectable
+        {
+            get => _isSelectable;
+            set => SetProperty(ref _isSelectable, value);
+        }
     }
 }

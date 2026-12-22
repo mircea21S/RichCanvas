@@ -29,9 +29,13 @@ namespace RichCanvasUIA.Client.Debug_Mode.Editor
 
         private void Source_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            if (e.AddedItems.Count > 0)
+            if (source.SelectedItem != null)
             {
-                SelectedContainer = (RichCanvasContainer)source.ItemContainerGenerator.ContainerFromItem(e.AddedItems[0]);
+                SelectedContainer = (RichCanvasContainer)source.ItemContainerGenerator.ContainerFromItem(source.SelectedItem);
+            }
+            else
+            {
+                SelectedContainer = null;
             }
         }
     }
