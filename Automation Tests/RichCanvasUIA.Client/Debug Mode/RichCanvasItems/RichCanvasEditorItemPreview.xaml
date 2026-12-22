@@ -15,24 +15,31 @@
         <converters:NullToVisibilityConverter x:Key="NullToVisibilityConverter" />
     </UserControl.Resources>
     <Grid Visibility="{Binding RichCanvasEditor.SelectedItem, Converter={StaticResource NullToVisibilityConverter}}"
-          IsVisibleChanged="Grid_IsVisibleChanged">
+          Background="White">
         <Grid.RowDefinitions>
             <RowDefinition Height="*" />
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
         <Border BorderBrush="Black"
                 BorderThickness="1"
-                MaxWidth="100"
-                MaxHeight="100"
-                VerticalAlignment="Top">
-            <rc:RichCanvasContainer Content="{Binding RichCanvasEditor.SelectedItem}"
-                                    Width="{Binding RichCanvasEditor.SelectedItem.Width}"
-                                    Height="{Binding RichCanvasEditor.SelectedItem.Height}"
-                                    HorizontalContentAlignment="Center"
-                                    VerticalContentAlignment="Center"
-                                    RenderTransform="{Binding RelativeSource={RelativeSource AncestorType=local:RichCanvasEditorItemPreview}, Path=RichCanvasEditorControl.SelectedContainer.RenderTransform}"
-                                    IsHitTestVisible="False">
-            </rc:RichCanvasContainer>
+                VerticalAlignment="Top"
+                HorizontalAlignment="Center">
+            <Rectangle Width="{Binding RichCanvasEditorControl.SelectedContainer.Width, 
+                RelativeSource={RelativeSource AncestorType=local:RichCanvasEditorItemPreview}}"
+                       Height="{Binding RichCanvasEditorControl.SelectedContainer.Height, 
+                RelativeSource={RelativeSource AncestorType=local:RichCanvasEditorItemPreview}}"
+                       MinWidth="50"
+                       MinHeight="50"
+                       MaxWidth="200"
+                       MaxHeight="200"
+                       HorizontalAlignment="Center"
+                       Margin="2">
+                <Rectangle.Fill>
+                    <VisualBrush Visual="{Binding RichCanvasEditorControl.SelectedContainer,
+                        RelativeSource={RelativeSource AncestorType=local:RichCanvasEditorItemPreview}}"
+                                 Stretch="Uniform" />
+                </Rectangle.Fill>
+            </Rectangle>
         </Border>
     </Grid>
 </UserControl>

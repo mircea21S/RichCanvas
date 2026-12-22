@@ -32,7 +32,7 @@
                       VerticalScrollBarVisibility="Auto"
                       HorizontalScrollBarVisibility="Auto">
             <rc:RichCanvas x:Name="source"
-                           SelectionChanged="source_SelectionChanged"
+                           SelectionChanged="Source_SelectionChanged"
                            ItemsSource="{Binding Items}"
                            SelectedItems="{Binding SelectedItems}"
                            SelectedItem="{Binding SelectedItem}"

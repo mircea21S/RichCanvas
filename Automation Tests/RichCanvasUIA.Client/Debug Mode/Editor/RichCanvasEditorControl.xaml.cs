@@ -27,7 +27,7 @@ namespace RichCanvasUIA.Client.Debug_Mode.Editor
             InitializeComponent();
         }
 
-        private void source_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        private void Source_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             if (e.AddedItems.Count > 0)
             {
