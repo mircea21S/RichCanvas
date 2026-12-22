@@ -9,6 +9,7 @@
              d:DesignHeight="450"
              d:DesignWidth="800">
     <Grid>
-        <richcanvas:RichCanvas Background="AliceBlue" />
+        <richcanvas:RichCanvas x:Name="minimalCanvas"
+                               Background="AliceBlue" />
     </Grid>
 </UserControl>

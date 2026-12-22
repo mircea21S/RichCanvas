@@ -10,6 +10,7 @@
              xmlns:experimental_zone="clr-namespace:RichCanvasUIA.Client.Debug_Mode.Experimental_Zone"
              xmlns:minimal_editor="clr-namespace:RichCanvasUIA.Client.Debug_Mode.Minimal_Editor"
              xmlns:overlay="clr-namespace:RichCanvasUIA.Client.Debug_Mode.Overlay"
+             xmlns:statusBar="clr-namespace:RichCanvasUIA.Client.Debug_Mode.Status_Bar"
              mc:Ignorable="d"
              d:DesignHeight="450"
              d:DesignWidth="800"
@@ -27,8 +28,11 @@
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="*" />
+            <RowDefinition Height="auto" />
         </Grid.RowDefinitions>
-        <TabControl SelectedIndex="0">
+        <TabControl x:Name="tabControl"
+                    SelectedIndex="0"
+                    SelectionChanged="TabControl_SelectionChanged">
             <TabItem Header="RichCanvas MVVM">
                 <overlay:OverlayHost DataContext="{Binding FullMVVMRichCanvasEditor}">
                     <overlay:OverlayHost.Overlay>
@@ -54,6 +58,8 @@
                 </Grid>
             </TabItem>
         </TabControl>
+        <statusBar:RichCanvasStatusBar x:Name="statusBar"
+                                       Grid.Row="1"></statusBar:RichCanvasStatusBar>
     </Grid>
 
     <!--<Grid>
@@ -163,14 +169,5 @@
                 </StackPanel>
             </Border>
         </StackPanel>
-
-        <StatusBar Grid.Row="1">
-            <StatusBarItem>
-                <TextBlock Text="{Binding PipeDataInfo, StringFormat='\{0\} pipe data'}"></TextBlock>
-            </StatusBarItem>
-            <StatusBarItem>
-                <TextBlock Text="{Binding ElementName=source, Path=ViewportZoom, StringFormat='\{0\} zoom'}" />
-            </StatusBarItem>
-        </StatusBar>
     </Grid>-->
 </UserControl>

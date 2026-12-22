@@ -92,6 +92,10 @@
     <Compile Include="Debug Mode\RichCanvasItems\RichCanvasEditorItemPreview.xaml.cs">
       <DependentUpon>RichCanvasEditorItemPreview.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Debug Mode\Status Bar\IRichCanvasStatusSource.cs" />
+    <Compile Include="Debug Mode\Status Bar\RichCanvasStatusBar.xaml.cs">
+      <DependentUpon>RichCanvasStatusBar.xaml</DependentUpon>
+    </Compile>
     <Compile Include="UIA Mode\Automation Models\DrawingEndedVisualAutomationModel.cs" />
     <Compile Include="UIA Mode\Automation Models\LineAutomationModel.cs" />
     <Compile Include="UIA Mode\Automation Models\RichCanvasAutomationModel.cs" />
@@ -139,6 +143,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="Debug Mode\RichCanvasItems\RichCanvasEditorItemsTemplates.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Debug Mode\Status Bar\RichCanvasStatusBar.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

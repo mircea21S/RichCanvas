@@ -1,0 +1,37 @@
+﻿<UserControl x:Class="RichCanvasUIA.Client.Debug_Mode.Status_Bar.RichCanvasStatusBar"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:local="clr-namespace:RichCanvasUIA.Client.Debug_Mode.Status_Bar"
+             xmlns:richcanvas="clr-namespace:RichCanvas;assembly=RichCanvas"
+             mc:Ignorable="d"
+             d:DesignHeight="450"
+             d:DesignWidth="800"
+             d:DataContext="{d:DesignInstance Type=richcanvas:RichCanvas}">
+    <Grid>
+        <StatusBar Grid.Row="1">
+            <StatusBarItem>
+                <TextBlock Text="{Binding MousePosition, StringFormat='\{0\} mouse position'}" />
+            </StatusBarItem>
+            <Separator />
+            <StatusBarItem>
+                <TextBlock Text="{Binding ItemsSource.Count, StringFormat='\{0\} items'}" />
+            </StatusBarItem>
+            <StatusBarItem>
+                <TextBlock Text="{Binding SelectedItems.Count, StringFormat='\{0\} selected items'}" />
+            </StatusBarItem>
+            <Separator />
+            <StatusBarItem>
+                <TextBlock Text="{Binding ViewportLocation, StringFormat='\{0\} viewport location'}" />
+            </StatusBarItem>
+            <StatusBarItem>
+                <TextBlock Text="{Binding ViewportSize, StringFormat='\{0\} viewport size'}" />
+            </StatusBarItem>
+            <StatusBarItem>
+                <TextBlock Text="{Binding ViewportZoom, StringFormat='\{0\} zoom'}" />
+            </StatusBarItem>
+        </StatusBar>
+    </Grid>
+</UserControl>
+ 

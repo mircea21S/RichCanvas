@@ -1,17 +1,8 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
+
+using RichCanvasUIA.Client.Debug_Mode.Status_Bar;
 
 namespace RichCanvasUIA.Client.Debug_Mode
 {
@@ -23,6 +14,51 @@ namespace RichCanvasUIA.Client.Debug_Mode
         public DebugModeMainWindow()
         {
             InitializeComponent();
+        }
+
+        protected override void OnInitialized(EventArgs e)
+        {
+            base.OnInitialized(e);
+            statusBar.DataContext = FindStatusSources(tabControl.SelectedContent as DependencyObject)?.RichCanvas;
+        }
+
+        private void TabControl_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (!ReferenceEquals(e.OriginalSource, tabControl))
+            {
+                return;
+            }
+
+            if (e.AddedItems[0] is DependencyObject tabItem)
+            {
+                IRichCanvasStatusSource source = FindStatusSources(tabItem);
+                if (statusBar != null)
+                {
+                    statusBar.DataContext = source?.RichCanvas;
+                }
+            }
+        }
+
+        private static IRichCanvasStatusSource FindStatusSources(DependencyObject root)
+        {
+            if (root is IRichCanvasStatusSource source)
+            {
+                return source;
+            }
+
+            foreach (object child in LogicalTreeHelper.GetChildren(root))
+            {
+                if (child is DependencyObject childElement)
+                {
+                    IRichCanvasStatusSource found = FindStatusSources(childElement);
+                    if (found != null)
+                    {
+                        return found;
+                    }
+                }
+            }
+
+            return null;
         }
     }
 }
